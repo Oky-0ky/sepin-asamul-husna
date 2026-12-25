@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Spin Wheel Asmaul Husna</title>
+<meta name="claude:search" content="Permainan roda putar (spin wheel) berisi 60 nama Asmaul Husna dengan pengaturan peluang tiap nama untuk anak SD. Ustadz memutar roda, nama yang keluar dihapus dari roda dan masuk riwayat. Tampilan ceria bertema Islami dengan konfeti dan suara.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="yandex.css">
+</head>
+<body>
+<div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+<header>
+  <div class="deco">🌙 ⭐ 🕌 ⭐ ☁️</div>
+  <h1>🎡 SPIN WHEEL ASMAUL HUSNA</h1>
+  <p class="sub">Belajar Mengenal Allah Melalui Nama-Nama-Nya yang Indah</p>
+</header>
+<main>
+  <div class="stage">
+    <div class="pointer"></div>
+    <canvas id="wheel"></canvas>
+    <div class="hub">☪️</div>
+  </div>
+  <button id="spin" class="btn">🎡 PUTAR SEKARANG!</button>
+  <div class="banner" id="banner">🎉 SELAMAT! SEMUA 60 ASMAUL HUSNA SUDAH TERPILIH!</div>
+  <div class="tools">
+    <button id="snd" class="btn tool">🔊 Suara: Hidup</button>
+    <button id="rst" class="btn tool red">🔄 RESET SEMUA</button>
+    <button id="setBtn" class="btn tool">⚙️ ATUR PELUANG</button>
+  </div>
+  <div class="note">
+    <h3>📢 PEMBERITAHUAN CARA BERMAIN</h3>
+    <ol>
+      <li>Ustadz memutar roda sampai berhenti dan satu Asmaul Husna terpilih.</li>
+      <li>Perwakilan kelompok maju dan <b>menggambar</b> sesuai nama yang keluar.</li>
+      <li>Menggambar <b>tanpa bicara</b> dan <b>tanpa menulis huruf atau angka</b>.</li>
+      <li>Kelompok lain menebak nama Asmaul Husna dari gambar tersebut.</li>
+      <li>Setiap nama hanya keluar <b>satu kali</b>. Nama yang sudah keluar tidak masuk roda lagi.</li>
+      <li>Bermainlah dengan sportif, tertib, dan saling menghargai teman. 🤝</li>
+    </ol>
+    <p class="bis">Mulai dengan <i>Bismillah</i>, akhiri dengan <i>Alhamdulillah</i> 🌙</p>
+  </div>
+  <div class="stats">
+    <div class="stat s1"><span>🎯 TOTAL NAMA</span><b id="tot">30</b></div>
+    <div class="stat s2"><span>⭐ SUDAH TERPILIH</span><b id="sel">0</b></div>
+    <div class="stat s3"><span>🎡 BELUM TERPILIH</span><b id="left">30</b></div>
+  </div>
+  <h2>📜 RIWAYAT ASMAUL HUSNA</h2>
+  <div id="hist"></div>
+</main>
+
+<div class="ov" id="resOv">
+  <div class="modal">
+    <h3>🎉 YEAY! ASMAUL HUSNA TERPILIH!</h3>
+    <div class="big" id="rAr"></div>
+    <div class="lat" id="rLat"></div>
+    <div class="mean" id="rOrig"></div>
+    <div class="simple" id="rMean"></div>
+    <div class="clue"><b>🎨 CONTOH SEDERHANA (hanya contoh, boleh menggambar dengan idemu sendiri, jangan menulis huruf!)</b><div class="ill" id="rIll"></div><span id="rClue"></span></div>
+    <p class="done" id="rDone" style="display:none">🎉 SELAMAT! SEMUA 60 ASMAUL HUSNA SUDAH TERPILIH!</p>
+    <div class="row">
+      <button class="btn g" id="rGo">LANJUTKAN PERMAINAN</button>
+      <button class="btn o" id="rClose">TUTUP HASIL</button>
+    </div>
+  </div>
+</div>
+<div class="ov" id="cfOv">
+  <div class="modal">
+    <h3>🔄 Reset permainan?</h3>
+    <p class="mean">Semua 30 nama akan kembali ke roda dan riwayat akan dihapus.</p>
+    <div class="row">
+      <button class="btn g" id="cfYes">YA, RESET</button>
+      <button class="btn o" id="cfNo">BATAL</button>
+    </div>
+  </div>
+</div>
+<div class="ov" id="setOv">
+  <div class="modal" style="text-align:left">
+    <h3>⚙️ Pengaturan Peluang Nama</h3>
+    <p class="simple" style="margin:4px 0 8px">Ketik persentase peluang pada nama yang ingin diatur. Nama lain menyesuaikan otomatis. Standar: semua nama sama.</p>
+    <input id="setQ" class="sq" placeholder="🔍 Cari nama (Latin atau arti)">
+    <div id="setList"></div>
+    <div class="row"><button class="btn o" id="setEq">SAMAKAN SEMUA</button><button class="btn g" id="setClose">SELESAI</button></div>
+  </div>
+</div>
+<canvas id="fx"></canvas>
+
+<script src="yandex.js"></script>
+</body>
+</html>
